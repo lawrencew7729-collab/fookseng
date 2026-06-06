@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>福星海鲜冷气饭店 | 地道海鲜，用心烹饪</title>
+    <!-- Tailwind CSS for rapid styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Noto Serif SC for elegant Chinese typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Zhi+Mang+Xing&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'fook-red': '#B22222', // Deep Chinese red
+                        'fook-gold': '#D4AF37', // Elegant gold
+                        'fook-bg': '#FDFBF7', // Off-white for background
+                        'fook-dark': '#2C2C2C', // Dark charcoal for text
+                    },
+                    fontFamily: {
+                        'serif': ['"Noto Serif SC"', 'serif'],
+                        'sans': ['"Noto Serif SC"', 'sans-serif'], // Keep consistent elegant feel
+                        'handwriting': ['"Zhi Mang Xing"', 'cursive'], // Chinese calligraphy font
+                    },
+                    backgroundImage: {
+                        'pattern': "url('data:image/svg+xml,%3Csvg width=\\'60\\' height=\\'60\\' viewBox=\\'0 0 60 60\\' xmlns=\\'http://www.w3.org/2000/svg\\'%3E%3Cg fill=\\'none\\' fill-rule=\\'evenodd\\'%3E%3Cg fill=\\'%23b22222\\' fill-opacity=\\'0.05\\'%3E%3Cpath d=\\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')",
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FDFBF7; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #B22222; 
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #8B0000; 
+        }
+
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Brush stroke effect for headings */
+        .brush-stroke {
+            position: relative;
+            display: inline-block;
+        }
+        .brush-stroke::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 12px;
+            background-color: rgba(212, 175, 55, 0.3); /* Gold stroke */
+            transform: skew(-15deg);
+            z-index: -1;
+        }
+
+        /* Animation utilities */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+
+<body class="bg-fook-bg text-fook-dark font-serif antialiased bg-pattern">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 transition-all duration-300" id="navbar">
+        <div class="absolute inset-0 bg-white shadow-md opacity-0 transition-opacity duration-300" id="nav-bg"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center relative pl-20 md:pl-28">
+                    <a href="#home" class="absolute left-0 top-1/2 -translate-y-1/2 z-50 group">
+                        <img src="https://i.imgur.com/f7gabC6.png" alt="福星海鲜冷气饭店 Logo" class="h-24 md:h-32 w-auto object-contain drop-shadow-[0_8px_12px_rgba(0,0,0,0.5)] group-hover:-translate-y-1 transition-transform duration-300" />
+                    </a>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="nav-link text-white hover:text-fook-gold transition-colors duration-300 font-medium tracking-wide drop-shadow-sm">首页</a>
+                    <a href="#about" class="nav-link text-white hover:text-fook-gold transition-colors duration-300 font-medium tracking-wide drop-shadow-sm">食在福星</a>
+                    <a href="#signature" class="nav-link text-white hover:text-fook-gold transition-colors duration-300 font-medium tracking-wide drop-shadow-sm">招牌佳肴</a>
+                    <a href="#gallery" class="nav-link text-white hover:text-fook-gold transition-colors duration-300 font-medium tracking-wide drop-shadow-sm">环境掠影</a>
+                    <a href="#contact" class="nav-link text-white hover:text-fook-gold transition-colors duration-300 font-medium tracking-wide drop-shadow-sm">寻味而来</a>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-white hover:text-fook-gold focus:outline-none transition-colors drop-shadow-md">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white shadow-xl absolute w-full border-t border-gray-100">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 text-center">
+                <a href="#home" class="block px-3 py-3 text-fook-dark hover:bg-fook-red hover:text-white rounded-md transition-colors border-b border-gray-50">首页</a>
+                <a href="#about" class="block px-3 py-3 text-fook-dark hover:bg-fook-red hover:text-white rounded-md transition-colors border-b border-gray-50">食在福星</a>
+                <a href="#signature" class="block px-3 py-3 text-fook-dark hover:bg-fook-red hover:text-white rounded-md transition-colors border-b border-gray-50">招牌佳肴</a>
+                <a href="#gallery" class="block px-3 py-3 text-fook-dark hover:bg-fook-red hover:text-white rounded-md transition-colors border-b border-gray-50">环境掠影</a>
+                <a href="#contact" class="block px-3 py-3 text-fook-dark hover:bg-fook-red hover:text-white rounded-md transition-colors">寻味而来</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden py-24 pt-32">
+        <!-- Background Image with Overlay -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://i.imgur.com/1ipL4x1.png" alt="Delicious Chinese Seafood" class="w-full h-full object-cover object-center" />
+            <!-- Dark gradient overlay for text readability -->
+            <div class="absolute inset-0 bg-gradient-to-b from-black/80 via-black/50 to-black/80"></div>
+        </div>
+
+        <!-- Hero Content -->
+        <div class="relative z-10 text-center px-4 w-full max-w-5xl mx-auto flex flex-col items-center">
+            
+            <!-- Traditional Seal element -->
+            <div class="mb-4 fade-in-up hidden md:block">
+                <div class="w-16 h-16 border-2 border-fook-red flex items-center justify-center rounded-sm rotate-12 opacity-80 backdrop-blur-sm bg-black/20">
+                    <span class="text-fook-red font-bold text-2xl" style="writing-mode: vertical-rl;">用心</span>
+                </div>
+            </div>
+
+            <h1 class="text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-4 tracking-widest fade-in-up" style="transition-delay: 100ms;">
+                福星海鲜冷气饭店
+            </h1>
+            <h2 class="text-xl md:text-3xl text-fook-gold mb-6 font-light tracking-wider fade-in-up" style="transition-delay: 200ms;">
+                Salak Selatan 的老味道
+            </h2>
+            <div class="flex items-center justify-center space-x-4 mb-8 fade-in-up" style="transition-delay: 300ms;">
+                <div class="h-px w-16 bg-fook-gold opacity-50 hidden sm:block"></div>
+                <p class="text-lg text-gray-200 font-light tracking-wide">地道 · 有心 · 好吃</p>
+                <div class="h-px w-16 bg-fook-gold opacity-50 hidden sm:block"></div>
+            </div>
+
+            <!-- Promotion Banner -->
+            <div class="w-full max-w-3xl fade-in-up mb-10 bg-white/10 backdrop-blur-md border border-fook-gold/40 rounded-2xl overflow-hidden shadow-2xl flex flex-col md:flex-row items-center transform transition-transform hover:scale-[1.02]" style="transition-delay: 400ms;">
+                <div class="md:w-2/5 h-48 md:h-full w-full relative shrink-0">
+                    <img src="https://i.imgur.com/7oFiPvi.png" alt="RM29 非洲鱼促销" class="w-full h-full object-cover" />
+                    <div class="absolute top-2 left-2 bg-fook-red text-white text-xs font-bold px-3 py-1 rounded shadow-md border border-red-400">四月份限定</div>
+                </div>
+                <div class="md:w-3/5 p-6 text-left w-full flex flex-col justify-center">
+                    <h3 class="text-fook-gold text-2xl font-bold mb-2">四月份限定促销<span class="text-lg font-normal opacity-80">（午/晚市）</span></h3>
+                    <p class="text-white text-lg font-medium mb-2">星期一至星期五 · <span class="text-red-400">千企唔好走鸡！</span></p>
+                    <div class="inline-block">
+                        <p class="text-2xl font-bold text-white mb-3 bg-fook-red inline-block px-4 py-2 rounded-sm shadow-md border-l-4 border-fook-gold">非洲鱼每条只需 RM29！</p>
+                    </div>
+                    <p class="text-gray-300 text-xs mt-1">* 须符合条规 Terms and conditions apply</p>
+                </div>
+            </div>
+
+            <a href="#about" class="fade-in-up inline-block border border-fook-gold text-fook-gold px-8 py-3 rounded-full hover:bg-fook-gold hover:text-black transition-all duration-300 tracking-wider" style="transition-delay: 500ms;">
+                寻味开启 <i class="fas fa-chevron-down ml-2 text-sm"></i>
+            </a>
+        </div>
+        
+        <!-- Decorative subtle pattern overlay -->
+        <div class="absolute inset-0 pointer-events-none bg-[url('https://www.transparenttextures.com/patterns/rice-paper-2.png')] opacity-20 mix-blend-overlay"></div>
+    </section>
+
+    <!-- About Section: The Philosophy -->
+    <section id="about" class="py-24 relative">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row items-center gap-16">
+                <!-- Text Content -->
+                <div class="lg:w-1/2 space-y-8 fade-in-up">
+                    <div class="flex items-center gap-4 mb-2">
+                        <span class="w-12 h-px bg-fook-red"></span>
+                        <span class="text-fook-red font-semibold tracking-widest text-sm uppercase">食在福星</span>
+                    </div>
+                    <h2 class="text-4xl md:text-5xl font-bold text-fook-dark leading-tight">
+                        <span class="brush-stroke">用心烹调</span>每一道<br>家常与鲜味
+                    </h2>
+                    <div class="space-y-6 text-gray-600 leading-relaxed text-lg font-light">
+                        <p>
+                            坐落于 Salak Selatan，福星海鲜冷气饭店不仅仅是一间餐厅，更是邻里街坊味蕾上的归宿。我们坚信，最好的味道，源于最纯粹的用心。
+                        </p>
+                        <p>
+                            从清晨挑选第一批生猛海鲜，到后厨师傅颠勺炝锅的火候拿捏，我们坚持保留食材最本真的鲜美，融汇地道的大马风味与传统中式烹饪智慧。
+                        </p>
+                        <blockquote class="border-l-4 border-fook-red pl-6 italic text-gray-700 bg-white p-4 shadow-sm relative">
+                            <i class="fas fa-quote-left absolute -top-2 -left-2 text-fook-gold/30 text-2xl"></i>
+                            "不求花里胡哨，但求每一口，都让你吃得舒服，吃得实在。"
+                        </blockquote>
+                    </div>
+                </div>
+
+                <!-- Image/Visual Content -->
+                <div class="lg:w-1/2 w-full fade-in-up relative" style="transition-delay: 200ms;">
+                    <!-- Decorative border -->
+                    <div class="absolute -inset-4 border-2 border-fook-gold/40 rounded-lg transform translate-x-4 translate-y-4 -z-10 hidden md:block"></div>
+                    
+                    <div class="relative rounded-lg overflow-hidden shadow-2xl group">
+                        <img src="https://i.imgur.com/0Bf9RbF.png" alt="炉火纯青地道小炒" class="w-full h-[500px] object-cover transition-transform duration-700 group-hover:scale-105" />
+                        <!-- Overlay gradient -->
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                        <div class="absolute bottom-6 left-6 text-white">
+                            <p class="text-sm tracking-widest text-fook-gold mb-1">炉火纯青</p>
+                            <p class="text-xl font-medium">镬气十足的地道小炒</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Small overlapping image -->
+                    <div class="absolute -bottom-10 -left-10 w-48 h-48 border-4 border-white shadow-xl rounded-full overflow-hidden hidden lg:block z-10">
+                        <img src="https://images.unsplash.com/photo-1627042633145-b780d842ba45?q=80&w=400&auto=format&fit=crop" alt="Fresh ingredients" class="w-full h-full object-cover" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Signature Dishes Section -->
+    <section id="signature" class="py-24 bg-white relative">
+        <!-- Subtle background pattern -->
+        <div class="absolute inset-0 opacity-5" style="background-image: url('data:image/svg+xml,%3Csvg width=\\'40\\' height=\\'40\\' viewBox=\\'0 0 40 40\\' xmlns=\\'http://www.w3.org/2000/svg\\'%3E%3Cpath d=\\'M20 20.5V18H0v-2h20v-2H0v-2h20v-2H0V8h20V6H0V4h20V2H0V0h22v20h2V0h2v20h2V0h2v20h2V0h2v20h2V0h2v20h2v2H20v-1.5zM0 20h2v20H0V20zm4 0h2v20H4V20zm4 0h2v20H8V20zm4 0h2v20h-2V20zm4 0h2v20h-2V20zm4 4h20v2H20v-2zm0 4h20v2H20v-2zm0 4h20v2H20v-2zm0 4h20v2H20v-2z\\' fill=\\'%23b22222\\' fill-opacity=\\'1\\' fill-rule=\\'evenodd\\'/%3E%3C/svg%3E');"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16 fade-in-up">
+                <span class="text-fook-red font-semibold tracking-widest text-sm uppercase block mb-3">镇店之宝</span>
+                <h2 class="text-4xl md:text-5xl font-bold text-fook-dark inline-block brush-stroke">招牌佳肴</h2>
+                <p class="mt-6 text-gray-600 max-w-2xl mx-auto font-light text-lg">精选新鲜食材，传承老手艺，每一道菜都是我们对美味的承诺。</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Dish 1 -->
+                <div class="fade-in-up bg-fook-bg rounded-lg overflow-hidden shadow-lg hover:shadow-2xl transition-shadow duration-300 group border border-gray-100 flex flex-col">
+                    <div class="relative overflow-hidden h-56">
+                        <img src="https://i.imgur.com/heDWBtq.png" alt="白切走地鸡" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+                        <div class="absolute top-4 right-4 bg-fook-red text-white text-xs font-bold px-3 py-1 rounded-sm tracking-wider shadow-md">招牌</div>
+                    </div>
+                    <div class="p-6 text-center relative flex-grow flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-xl font-bold text-fook-dark mb-3">白切走地鸡</h3>
+                            <p class="text-gray-600 text-sm leading-relaxed mb-4">皮脆肉滑，鸡味浓郁，搭配传统姜茸酱，还原最地道的经典风味。</p>
+                        </div>
+                        <div class="w-12 h-px bg-fook-red mx-auto mt-2"></div>
+                    </div>
+                </div>
+
+                <!-- Dish 2 -->
+                <div class="fade-in-up bg-fook-bg rounded-lg overflow-hidden shadow-lg hover:shadow-2xl transition-shadow duration-300 group border border-gray-100 flex flex-col" style="transition-delay: 150ms;">
+                    <div class="relative overflow-hidden h-56">
+                        <img src="https://i.imgur.com/IkjichE.png" alt="瓦煲腊味饭" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+                    </div>
+                    <div class="p-6 text-center relative flex-grow flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-xl font-bold text-fook-dark mb-3">瓦煲腊味饭</h3>
+                            <p class="text-gray-600 text-sm leading-relaxed mb-4">炭火慢煲，腊肉脂香渗透进每一粒米饭，锅巴金黄焦脆，香气四溢。</p>
+                        </div>
+                        <div class="w-12 h-px bg-fook-red mx-auto mt-2"></div>
+                    </div>
+                </div>
+
+                <!-- Dish 3 -->
+                <div class="fade-in-up bg-fook-bg rounded-lg overflow-hidden shadow-lg hover:shadow-2xl transition-shadow duration-300 group border border-gray-100 flex flex-col" style="transition-delay: 300ms;">
+                    <div class="relative overflow-hidden h-56">
+                        <img src="https://i.imgur.com/c7rrHjl.png" alt="黄梨排骨" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+                    </div>
+                    <div class="p-6 text-center relative flex-grow flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-xl font-bold text-fook-dark mb-3">黄梨排骨</h3>
+                            <p class="text-gray-600 text-sm leading-relaxed mb-4">酸甜开胃的鲜切黄梨，裹满浓郁酱汁的酥脆排骨，果香与肉香完美交织。</p>
+                        </div>
+                        <div class="w-12 h-px bg-fook-red mx-auto mt-2"></div>
+                    </div>
+                </div>
+
+                <!-- Dish 4 -->
+                <div class="fade-in-up bg-fook-bg rounded-lg overflow-hidden shadow-lg hover:shadow-2xl transition-shadow duration-300 group border border-gray-100 flex flex-col" style="transition-delay: 450ms;">
+                    <div class="relative overflow-hidden h-56">
+                        <img src="https://i.imgur.com/cg5u4B7.png" alt="海鲜粥" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+                        <div class="absolute top-4 right-4 bg-fook-gold text-white text-xs font-bold px-3 py-1 rounded-sm tracking-wider shadow-md">鲜甜</div>
+                    </div>
+                    <div class="p-6 text-center relative flex-grow flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-xl font-bold text-fook-dark mb-3">海鲜粥</h3>
+                            <p class="text-gray-600 text-sm leading-relaxed mb-4">生猛海鲜慢火熬煮，米粒开花绵密，每一口都是来自海洋的极致鲜甜。</p>
+                        </div>
+                        <div class="w-12 h-px bg-fook-red mx-auto mt-2"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12 fade-in-up" style="transition-delay: 600ms;">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12 fade-in-up">
+                <div>
+                    <span class="text-fook-gold font-semibold tracking-widest text-sm uppercase block mb-3">相聚福星</span>
+                    <h2 class="text-4xl md:text-5xl font-bold">环境掠影</h2>
+                </div>
+                <p class="mt-4 md:mt-0 text-gray-400 max-w-md font-light text-right">
+                    宽敞明亮，冷气开放。无论是家庭聚餐、朋友小酌，还是节庆宴客，这里都是您的理想之地。
+                </p>
+            </div>
+
+            <!-- Masonry-like Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 auto-rows-[200px]">
+                <div class="md:col-span-2 md:row-span-2 rounded-lg overflow-hidden group fade-in-up">
+                    <img src="https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?q=80&w=1200&auto=format&fit=crop" alt="Restaurant Interior" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-80 group-hover:opacity-100" />
+                </div>
+                <div class="rounded-lg overflow-hidden group fade-in-up" style="transition-delay: 100ms;">
+                    <img src="https://images.unsplash.com/photo-1582450871972-ab5ce211154f?q=80&w=600&auto=format&fit=crop" alt="Gathering" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-80 group-hover:opacity-100" />
+                </div>
+                <div class="rounded-lg overflow-hidden group fade-in-up" style="transition-delay: 200ms;">
+                    <img src="https://images.unsplash.com/photo-1565557613262-b9123b7e7c4f?q=80&w=600&auto=format&fit=crop" alt="Details" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-80 group-hover:opacity-100" />
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 relative bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-fook-bg rounded-2xl shadow-xl overflow-hidden border border-gray-100">
+                <div class="flex flex-col lg:flex-row">
+                    <!-- Info side -->
+                    <div class="lg:w-1/2 p-12 flex flex-col justify-center relative">
+                        <!-- Decorative traditional pattern watermark -->
+                        <div class="absolute right-0 bottom-0 opacity-5 pointer-events-none w-64 h-64">
+                            <i class="fas fa-yin-yang text-[200px] text-fook-red"></i>
+                        </div>
+
+                        <div class="fade-in-up">
+                            <span class="text-fook-red font-semibold tracking-widest text-sm uppercase block mb-3">恭候光临</span>
+                            <h2 class="text-3xl md:text-4xl font-bold text-fook-dark mb-8">寻味而来</h2>
+                            
+                            <div class="space-y-6">
+                                <div class="flex items-start gap-4">
+                                    <div class="w-10 h-10 rounded-full bg-fook-red/10 text-fook-red flex items-center justify-center flex-shrink-0 mt-1">
+                                        <i class="fab fa-whatsapp"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-fook-dark">预订热线 (WhatsApp)</h4>
+                                        <p class="text-gray-600 mt-1 mb-2">欢迎通过 WhatsApp 致电或发送信息预订</p>
+                                        <div class="flex flex-col sm:flex-row items-start sm:items-center gap-3">
+                                            <a href="https://wa.me/60108288413" target="_blank" class="inline-flex items-center gap-2 bg-green-500 text-white px-4 py-2 rounded-md hover:bg-green-600 transition-colors shadow-sm font-medium">
+                                                <i class="fab fa-whatsapp text-lg"></i> 立即 WhatsApp
+                                            </a>
+                                            <div class="flex items-center">
+                                                <button onclick="copyToClipboard('010-8288413')" class="text-fook-red hover:text-fook-dark transition-colors flex items-center gap-1 group font-medium">
+                                                    <span>010-8288413</span>
+                                                    <i class="far fa-copy opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                                                </button>
+                                                <span id="copy-msg" class="text-green-600 text-xs ml-2 opacity-0 transition-opacity">已复制!</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start gap-4">
+                                    <div class="w-10 h-10 rounded-full bg-fook-red/10 text-fook-red flex items-center justify-center flex-shrink-0 mt-1">
+                                        <i class="fas fa-clock"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-fook-dark">营业时间</h4>
+                                        <p class="text-gray-600 mt-1">星期一至星期日<br>午餐: 11:30 AM - 2:30 PM<br>晚餐: 5:30 PM - 10:30 PM</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mt-10">
+                                <a href="https://www.facebook.com/profile.php?id=61567041892451" target="_blank" class="inline-flex items-center justify-center gap-2 bg-fook-red text-white px-8 py-3 rounded-md hover:bg-red-800 transition-all duration-300 w-full sm:w-auto shadow-md hover:shadow-lg">
+                                    <i class="fab fa-facebook"></i> 访问我们的 Facebook 主页
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Map/Image side -->
+                    <div class="lg:w-1/2 min-h-[400px] relative bg-gray-200">
+                        <!-- Placeholder for Map - In a real scenario, use Google Maps iframe -->
+                        <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?q=80&w=1000&auto=format&fit=crop" alt="Restaurant Location Concept" class="absolute inset-0 w-full h-full object-cover" />
+                        <div class="absolute inset-0 bg-black/20 flex items-center justify-center">
+                            <div class="bg-white/90 backdrop-blur px-6 py-4 rounded-lg shadow-lg text-center">
+                                <i class="fas fa-map-marked-alt text-3xl text-fook-red mb-2"></i>
+                                <p class="font-bold text-fook-dark">Salak Selatan</p>
+                                <p class="text-sm text-gray-500">期待您的光临</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-fook-dark border-t border-gray-800 py-12 text-center text-gray-400">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex justify-center mb-6">
+                <img src="https://i.imgur.com/f7gabC6.png" alt="福星海鲜冷气饭店 Logo" class="h-28 md:h-36 w-auto object-contain drop-shadow-[0_4px_15px_rgba(0,0,0,0.8)] hover:-translate-y-2 transition-transform duration-300" />
+            </div>
+            <h3 class="text-xl text-white font-bold tracking-widest mb-4">福星海鲜冷气饭店</h3>
+            <p class="mb-6 font-light">地道 · 有心 · 好吃</p>
+            <div class="flex justify-center gap-4 mb-8">
+                <a href="https://www.facebook.com/profile.php?id=61567041892451" target="_blank" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-blue-600 hover:text-white transition-colors duration-300">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+            </div>
+            <p class="text-sm border-t border-gray-800 pt-8">
+                &copy; 2024 福星海鲜冷气饭店 (Fook Seng Seafood). All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/60108288413" target="_blank" class="fixed bottom-6 right-6 z-50 flex items-center gap-3 group hover:-translate-y-1 transition-transform duration-300">
+        <div class="bg-white/95 backdrop-blur-sm px-5 py-2 rounded-full shadow-lg border border-green-100">
+            <span class="font-handwriting text-3xl text-green-600 font-bold tracking-wider drop-shadow-sm leading-none">订台</span>
+        </div>
+        <div class="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center shadow-2xl text-white text-4xl hover:bg-green-600 transition-colors relative">
+            <i class="fab fa-whatsapp relative z-10"></i>
+            <span class="absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-40 animate-ping"></span>
+        </div>
+    </a>
+
+    <script>
+        // Copy to clipboard function
+        function copyToClipboard(text) {
+            // Using modern clipboard API if available, fallback to execCommand
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(text).then(() => {
+                    showCopyMessage();
+                });
+            } else {
+                // Fallback for older browsers or iframes
+                let textArea = document.createElement("textarea");
+                textArea.value = text;
+                textArea.style.position = "fixed";
+                textArea.style.left = "-999999px";
+                textArea.style.top = "-999999px";
+                document.body.appendChild(textArea);
+                textArea.focus();
+                textArea.select();
+                try {
+                    document.execCommand('copy');
+                    showCopyMessage();
+                } catch (err) {
+                    console.error('Failed to copy text: ', err);
+                }
+                textArea.remove();
+            }
+        }
+
+        function showCopyMessage() {
+            const msg = document.getElementById('copy-msg');
+            msg.style.opacity = '1';
+            setTimeout(() => {
+                msg.style.opacity = '0';
+            }, 2000);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Mobile Menu Toggle
+            const btn = document.getElementById('mobile-menu-btn');
+            const menu = document.getElementById('mobile-menu');
+
+            btn.addEventListener('click', () => {
+                menu.classList.toggle('hidden');
+            });
+
+            // Close mobile menu when clicking a link
+        const mobileLinks = menu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        const navBg = document.getElementById('nav-bg');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navBg.classList.remove('opacity-0');
+                navBg.classList.add('opacity-100');
+                mobileBtn.classList.remove('text-white');
+                mobileBtn.classList.add('text-fook-dark');
+                navLinks.forEach(link => {
+                    link.classList.remove('text-white', 'drop-shadow-sm');
+                    link.classList.add('text-fook-dark');
+                });
+            } else {
+                navBg.classList.remove('opacity-100');
+                navBg.classList.add('opacity-0');
+                mobileBtn.classList.remove('text-fook-dark');
+                mobileBtn.classList.add('text-white');
+                navLinks.forEach(link => {
+                    link.classList.remove('text-fook-dark');
+                    link.classList.add('text-white', 'drop-shadow-sm');
+                });
+            }
+        });
+
+        // Intersection Observer for scroll animations (fade-in-up)
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        // Optional: Stop observing once animated
+                        // observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            const animatedElements = document.querySelectorAll('.fade-in-up');
+            animatedElements.forEach(el => {
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>
